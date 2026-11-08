@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis History - ClearTerms</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(120deg, #f8fbff, #eef6ff);
+            color: #172b4d;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            width: 82%;
+            max-width: 1050px;
+            margin: 30px auto 0;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 16px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            box-shadow: 0 3px 20px rgba(30, 90, 150, 0.04);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #172b4d;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            background: #1674e8;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 11px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo-text span {
+            color: #1674e8;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f8fbff;
+            padding: 8px;
+            border-radius: 35px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #52647a;
+            font-size: 15px;
+            padding: 12px 18px;
+            border-radius: 25px;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #1674e8;
+            background: #edf5ff;
+        }
+
+        .nav-links .active {
+            background: #e6f2ff;
+            color: #1674e8;
+            font-weight: bold;
+        }
+
+        main {
+            max-width: 1050px;
+            margin: 75px auto;
+            padding: 0 24px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 42px;
+        }
+
+        .heading-icon {
+            width: 65px;
+            height: 65px;
+            background: #e5f1ff;
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 20px;
+            font-size: 30px;
+        }
+
+        h1 {
+            font-size: 40px;
+            margin: 0 0 14px;
+            color: #172b4d;
+        }
+
+        .subtitle {
+            color: #718198;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .history-card {
+            background: white;
+            border: 1px solid #e5edf7;
+            border-radius: 22px;
+            padding: 28px;
+            box-shadow: 0 8px 30px rgba(30, 90, 150, 0.05);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 19px;
+            font-weight: bold;
+            margin: 0 0 8px;
+        }
+
+        .date {
+            color: #8390a3;
+            font-size: 13px;
+        }
+
+        .risk-badge {
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .risk-badge.High {
+            background: #ffe7e7;
+            color: #d63838;
+        }
+
+        .risk-badge.Medium {
+            background: #fff0d9;
+            color: #c87a13;
+        }
+
+        .risk-badge.Low {
+            background: #def7ed;
+            color: #16845c;
+        }
+
+        .result {
+            background: #f8fbff;
+            padding: 22px;
+            border-radius: 15px;
+            color: #43536b;
+            font-size: 14px;
+            line-height: 2;
+            overflow-wrap: anywhere;
+        }
+
+        .empty-card {
+            background: white;
+            border: 1px solid #e5edf7;
+            border-radius: 25px;
+            text-align: center;
+            padding: 65px 25px;
+            box-shadow: 0 8px 30px rgba(30, 90, 150, 0.05);
+        }
+
+        .empty-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .empty-card h2 {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .empty-card p {
+            color: #8390a3;
+            margin-bottom: 30px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 15px 28px;
+            background: #1674e8;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: bold;
+            box-shadow: 0 8px 20px rgba(22, 116, 232, 0.18);
+        }
+
+        .button:hover {
+            background: #075ec3;
+        }
+
+        footer {
+            text-align: center;
+            padding: 35px 20px;
+            color: #91a0b2;
+            font-size: 13px;
+        }
+
+        @media (max-width: 650px) {
+            .navbar {
+                justify-content: center;
+                padding: 20px;
+            }
+
+            .nav-links {
+                justify-content: center;
+            }
+
+            .nav-links a {
+                padding: 10px 12px;
+                font-size: 13px;
+            }
+
+            main {
+                margin: 45px auto;
+            }
+
+            h1 {
+                font-size: 30px;
+            }
+
+            .history-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo">
+            <div class="logo-icon">✓</div>
+            <div class="logo-text">Clear<span>Terms</span></div>
+        </a>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/analyze">Analyze</a>
+            <a href="/about">About</a>
+            <a href="/history" class="active">History</a>
+        </div>
+    </nav>
+
+    <main>
+        <div class="heading">
+            <div class="heading-icon">🕘</div>
+            <h1>Analysis History</h1>
+            <p class="subtitle">
+                View your previous privacy policy analyses.
+                <br>
+                All your analysis results in one place.
+            </p>
+        </div>
+
+        {% if analyses %}
+
+            <div class="history-list">
+
+                {% for analysis in analyses %}
+
+                    <div class="history-card">
+
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">
+                                    Privacy Policy Analysis #{{ analysis["id"] }}
+                                </div>
+
+                                <div class="date">
+                                    {{ analysis["created_at"] }}
+                                </div>
+                            </div>
+
+                            <span class="risk-badge {{ analysis['risk_level'] }}">
+                                {% if analysis["risk_level"] == "High" %}
+                                    🔴 High Risk - خطر مرتفع
+                                {% elif analysis["risk_level"] == "Medium" %}
+                                    🟠 Medium Risk - خطر متوسط
+                                {% else %}
+                                    🟢 Low Risk - خطر منخفض
+                                {% endif %}
+                            </span>
+                        </div>
+
+                        <div class="result">
+                            {{ analysis["result"] | safe }}
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-card">
+                <div class="empty-icon">📋</div>
+
+                <h2>No Analyses Yet</h2>
+
+                <p>
+                    Your previous analyses will appear here.
+                    <br>
+                    Start analyzing a privacy policy to see your history.
+                </p>
+
+                <a href="/analyze" class="button">
+                    🔍 Start Analysis →
+                </a>
+            </div>
+
+        {% endif %}
+
+    </main>
+
+    <footer>
+        ClearTerms © 2026 | Understand Before You Agree.
+    </footer>
+
+</body>
+</html>

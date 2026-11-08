@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | ClearTerms</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, #f7fbff, #eaf3ff);
+  color: #192b49;
+  overflow-x: hidden;
+}
+
+.navbar {
+  width: 84%;
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 18px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255,255,255,.9);
+  border: 1px solid #e5efff;
+  border-radius: 20px;
+  box-shadow: 0 10px 35px rgba(48,98,160,.07);
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  color: #2878eb;
+  text-decoration: none;
+}
+
+.navbar a {
+  color: #66758d;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.page {
+  min-height: 75vh;
+  max-width: 1100px;
+  margin: auto;
+  padding: 35px 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 430px;
+  background: white;
+  padding: 45px 38px;
+  border-radius: 26px;
+  box-shadow: 0 20px 65px rgba(41,91,159,.13);
+  border: 1px solid #e7effb;
+  z-index: 2;
+  animation: appear .7s ease;
+}
+
+.icon-box {
+  width: 58px;
+  height: 58px;
+  background: #eaf3ff;
+  color: #2878eb;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  margin: 0 auto 20px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 30px;
+  margin: 0 0 10px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #7c8ba1;
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 22px;
+  border: 1px solid #dce7f5;
+  border-radius: 12px;
+  background: #f8fbff;
+  font-size: 14px;
+  outline: none;
+  transition: .2s;
+}
+
+input:focus {
+  border-color: #2878eb;
+  box-shadow: 0 0 0 4px #2878eb15;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 16px;
+  background: #2878eb;
+  color: white;
+  border: none;
+  border-radius: 13px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px #2878eb35;
+  transition: .25s;
+}
+
+.login-btn:hover {
+  background: #1765d3;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px #2878eb45;
+}
+
+.signup {
+  margin-top: 25px;
+  text-align: center;
+  font-size: 13px;
+  color: #8190a5;
+}
+
+.signup a {
+  color: #2878eb;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Floating decoration cards */
+
+.float-card {
+  position: absolute;
+  background: white;
+  border: 1px solid #e4efff;
+  box-shadow: 0 15px 40px #3978c215;
+  border-radius: 20px;
+  padding: 20px;
+  z-index: 1;
+  animation: floating 5s ease-in-out infinite;
+}
+
+.left-card {
+  left: 1%;
+  top: 22%;
+  transform: rotate(-9deg);
+}
+
+.right-card {
+  right: 1%;
+  bottom: 17%;
+  animation-delay: 1.5s;
+}
+
+.line {
+  height: 8px;
+  background: #e5effb;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.line:nth-child(1) { width: 125px; }
+.line:nth-child(2) { width: 95px; }
+.line:nth-child(3) { width: 115px; }
+
+.check {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: #2878eb;
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+  margin: 10px auto 0;
+}
+
+.risk {
+  padding: 9px 14px;
+  border-radius: 9px;
+  font-size: 12px;
+  margin: 8px 0;
+  font-weight: 600;
+}
+
+.high { background: #fff0f1; color: #d94b61; }
+.medium { background: #fff5df; color: #c48b27; }
+.low { background: #e7f8f0; color: #269c72; }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floating {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -15px; }
+}
+
+@media(max-width: 850px) {
+  .float-card { display: none; }
+  .navbar { width: 92%; }
+  .login-card { padding: 35px 25px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <a class="logo" href="/login">✓ ClearTerms</a>
+  <a href="/signup">Create Account</a>
+</nav>
+
+<main class="page">
+
+  <div class="float-card left-card">
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="check">✓</div>
+  </div>
+
+  <section class="login-card">
+    <div class="icon-box">✓</div>
+
+    <h1>Welcome Back</h1>
+    <p class="subtitle">
+      Login to your ClearTerms account
+    </p>
+
+    <form action="/login" method="POST">
+
+      <label for="email">Email Address</label>
+      <input
+        id="email"
+        type="email"
+        name="email"
+        placeholder="Enter your email"
+        autocomplete="email"
+        required
+      >
+
+      <label for="password">Password</label>
+      <input
+        id="password"
+        type="password"
+        name="password"
+        placeholder="Enter your password"
+        autocomplete="current-password"
+        required
+      >
+
+      <button type="submit" class="login-btn">
+        Login →
+      </button>
+
+    </form>
+
+    <div class="signup">
+      Don't have an account?
+      <a href="/signup">Sign Up</a>
+    </div>
+  </section>
+
+  <div class="float-card right-card">
+    <div class="risk high">● High Risk</div>
+    <div class="risk medium">● Medium Risk</div>
+    <div class="risk low">● Low Risk</div>
+  </div>
+
+</main>
+
+</body>
+</html>
