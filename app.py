@@ -2,6 +2,8 @@ from flask import Flask, render_template, request
 import PyPDF2
 from docx import Document
 import sqlite3
+from database import create_database
+create_database()
 from flask import redirect, url_for, session
 from werkzeug.security import generate_password_hash, check_password_hash
 app = Flask(__name__)
