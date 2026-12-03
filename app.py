@@ -15,9 +15,6 @@ app.secret_key = "clearterms-local-dev-key-2026"
 
 @app.route("/")
 def home():
-    if "user_id" not in session:
-        return redirect(url_for("login"))
-
     return render_template("index.html")
 
 
