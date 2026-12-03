@@ -1136,3 +1136,16 @@ body {
     font-weight: 800;
     box-shadow: 0 6px 15px rgba(37, 99, 235, 0.20);
 }
+.login-nav {
+    background: #2878e8;
+    color: white !important;
+    padding: 10px 22px;
+    border-radius: 25px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.login-nav:hover {
+    background: #1d5fc0;
+    transform: translateY(-2px);
+}
